@@ -1,0 +1,57 @@
+#:kivy 2.3.1
+
+<ReportScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "16dp"
+        padding: "16dp"
+        
+        # Header
+        MDBoxLayout:
+            orientation: "horizontal"
+            adaptive_height: True
+            spacing: "8dp"
+            size_hint_y: None
+            height: "48dp"
+            
+            ThemedFlatButton:
+                text: "Geri"
+                size_hint_x: None
+                width: "80dp"
+                on_release: root._go_back()
+                
+            ResponsiveTitle:
+                text: "Raporlar ve İstatistikler"
+                adaptive_height: True
+        
+        # Period selection
+        MDBoxLayout:
+            orientation: "horizontal"
+            adaptive_height: True
+            spacing: "8dp"
+            size_hint_y: None
+            height: "48dp"
+            
+            ThemedFlatButton:
+                text: "Haftalık"
+                on_release: root._change_period("week")
+                md_bg_color: app.theme_cls.primary_color if root.current_period == "week" else "transparent"
+                
+            ThemedFlatButton:
+                text: "Aylık"
+                on_release: root._change_period("month")
+                md_bg_color: app.theme_cls.primary_color if root.current_period == "month" else "transparent"
+                
+            ThemedFlatButton:
+                text: "Yıllık"
+                on_release: root._change_period("year")
+                md_bg_color: app.theme_cls.primary_color if root.current_period == "year" else "transparent"
+        
+        # Content
+        MDScrollView:
+            
+            MDBoxLayout:
+                id: content_layout
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "16dp"
