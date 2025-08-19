@@ -193,7 +193,10 @@ class AIService:
             3-5 pratik alt görev öner. Her satırda bir alt görev olsun.
             """
             
-            response = openai.ChatCompletion.create(
+            from openai import OpenAI
+            client = OpenAI(api_key=settings.openai_api_key)
+            
+            response = client.chat.completions.create(
                 model="gpt-3.5-turbo",
                 messages=[
                     {"role": "user", "content": prompt}
