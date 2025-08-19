@@ -1,0 +1,97 @@
+#:kivy 2.3.1
+
+# Base styles and common components
+
+<AnimatedButton>:
+    canvas.before:
+        PushMatrix
+        Scale:
+            x: self.scale_x
+            y: self.scale_y
+            origin: self.center
+    canvas.after:
+        PopMatrix
+
+<AnimatedRaisedButton>:
+    canvas.before:
+        PushMatrix
+        Scale:
+            x: self.scale_x
+            y: self.scale_y
+            origin: self.center
+    canvas.after:
+        PopMatrix
+
+<AnimatedFlatButton>:
+    canvas.before:
+        PushMatrix
+        Scale:
+            x: self.scale_x
+            y: self.scale_y
+            origin: self.center
+    canvas.after:
+        PopMatrix
+
+<AnimatedIconButton>:
+    canvas.before:
+        PushMatrix
+        Scale:
+            x: self.scale_x
+            y: self.scale_y
+            origin: self.center
+    canvas.after:
+        PopMatrix
+
+# Responsive breakpoints
+<ResponsiveLayout@MDBoxLayout>:
+    orientation: "vertical" if self.width < dp(600) else "horizontal"
+    spacing: "8dp" if self.width < dp(600) else "16dp"
+    padding: "8dp" if self.width < dp(600) else "16dp"
+
+# Custom card with consistent styling
+<ThemedCard@MDCard>:
+    md_bg_color: app.theme_cls.bg_normal
+    radius: [8, 8, 8, 8]
+    padding: "16dp"
+    elevation: 2
+    shadow_radius: 4
+    shadow_offset: (0, 2)
+
+# Responsive text sizes
+<ResponsiveLabel@MDLabel>:
+    font_size: "12sp" if root.width < dp(600) else "14sp"
+    text_size: self.width, None
+    halign: "left"
+
+<ResponsiveTitle@MDLabel>:
+    font_size: "18sp" if root.width < dp(600) else "24sp"
+    font_name: "Roboto-Medium"
+    text_size: self.width, None
+    halign: "left"
+
+# Input field with consistent styling
+<ThemedTextField@MDTextField>:
+    mode: "line"
+    size_hint_y: None
+    height: "56dp"
+    font_size: "14sp"
+
+# Consistent button styling
+<ThemedRaisedButton@MDRaisedButton>:
+    size_hint_y: None
+    height: "48dp"
+    font_size: "14sp"
+
+<ThemedFlatButton@MDFlatButton>:
+    size_hint_y: None
+    height: "48dp"
+    font_size: "14sp"
+
+# Icon button with touch feedback
+<ThemedIconButton@MDIconButton>:
+    theme_icon_size: "24sp"
+
+# Floating action button
+<ThemedFAB@MDFloatingActionButton>:
+    size_hint: None, None
+    size: "56dp", "56dp"

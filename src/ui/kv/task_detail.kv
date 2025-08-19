@@ -1,0 +1,82 @@
+#:kivy 2.3.1
+
+<TaskDetailScreen>:
+    MDBoxLayout:
+        orientation: "vertical"
+        spacing: "16dp"
+        padding: "16dp"
+        
+        # Header
+        MDBoxLayout:
+            orientation: "horizontal"
+            adaptive_height: True
+            spacing: "8dp"
+            size_hint_y: None
+            height: "48dp"
+            
+            ThemedFlatButton:
+                text: "Geri"
+                size_hint_x: None
+                width: "80dp"
+                on_release: root._go_back()
+                
+            ResponsiveTitle:
+                id: screen_title
+                text: "Görev Detayı"
+                adaptive_height: True
+        
+        # Content
+        MDScrollView:
+            
+            MDBoxLayout:
+                id: content_layout
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: "16dp"
+        
+        # Action buttons
+        MDBoxLayout:
+            orientation: "horizontal"
+            adaptive_height: True
+            spacing: "8dp"
+            size_hint_y: None
+            height: "56dp"
+            
+            ThemedFlatButton:
+                text: "Düzenle"
+                size_hint_x: 0.33
+                on_release: root._edit_task()
+                
+            ThemedRaisedButton:
+                id: complete_btn
+                text: "Tamamla"
+                size_hint_x: 0.33
+                on_release: root._toggle_completion()
+                
+            ThemedFlatButton:
+                text: "AI Analizi"
+                size_hint_x: 0.34
+                on_release: root._analyze_with_ai()
+
+# AI Analysis card styling
+<AIAnalysisCard>:
+    size_hint_y: None
+    height: dp(400)
+    
+    MDScrollView:
+        
+        MDBoxLayout:
+            orientation: "vertical"
+            adaptive_height: True
+            spacing: "12dp"
+            padding: "16dp"
+            
+            ResponsiveTitle:
+                text: "🤖 Yapay Zeka Analizi"
+                adaptive_height: True
+                
+            ResponsiveLabel:
+                id: analysis_content
+                text: "Analiz yükleniyor..."
+                adaptive_height: True
+                text_size: self.width, None
